@@ -1,7 +1,7 @@
 import { pobierzWpisy, oznaczPrzeczytane, ustawKlucz, dodajNotatke } from './dane.js';
 
 // Ikonki folderów – można tu dopisywać kolejne.
-const IKONY = { chemia: '🧪', angielski: '📘', notatki: '📝', praca: '💼', biologia: '🧬', fizyka: '⚛️', historia: '📜', newsy: '📰', matematyka: '📐', trening: '🏋️', 'władza': '👑', odwaga: '🔥' };
+const IKONY = { chemia: '🧪', angielski: '📘', notatki: '📝', praca: '💼', biologia: '🧬', fizyka: '⚛️', historia: '📜', newsy: '📰', matematyka: '📐', trening: '🏋️', 'władza': '👑', odwaga: '🔥', imperium: '🇬🇧' };
 
 let wpisy = [];
 // ekran: 'lista' (folder === null oznacza "Najnowsze" ze wszystkich folderów) albo 'czytaj'
