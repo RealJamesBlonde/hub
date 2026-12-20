@@ -1,7 +1,7 @@
 // Service worker: pozwala zainstalować hub i otwierać go nawet bez internetu.
 // Strategia "najpierw sieć": zawsze próbujemy pobrać najnowszą wersję (żeby aktualizacje docierały same),
 // a gdy nie ma internetu – pokazujemy ostatnią zapisaną.
-const CACHE = 'hub-v4';
+const CACHE = 'hub-v5';
 const PLIKI = ['./', './index.html', './style.css', './app.js', './dane.js', './manifest.json',
   './ikona-192.png', './ikona-512.png'];
 

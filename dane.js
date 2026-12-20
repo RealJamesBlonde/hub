@@ -44,6 +44,18 @@ export async function oznaczPrzeczytane(id, wartosc) {
   }).catch(() => {});
 }
 
+// Przycisk „Następna lekcja” w matematyce: Apps Script sam przygotowuje kolejną lekcję (może to trwać ok. minuty).
+export async function nastepnaLekcje() {
+  const r = await fetch(ADRES, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ k: localStorage.getItem(KLUCZ_KLUCZA), akcja: 'nastepna' })
+  });
+  const d = await r.json();
+  if (!d.ok) throw new Error(d.blad === 'zly klucz' ? 'Zły klucz – zaloguj się ponownie.' : (d.blad || 'Nie udało się przygotować lekcji.'));
+  return d;
+}
+
 // Własna notatka z telefonu – trafia do tej samej skrzynki co lekcje od automatów.
 export async function dodajNotatke(folder, tytul, tresc) {
   const r = await fetch(ADRES, {

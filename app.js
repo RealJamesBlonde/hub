@@ -1,7 +1,7 @@
-import { pobierzWpisy, oznaczPrzeczytane, ustawKlucz, dodajNotatke } from './dane.js';
+import { pobierzWpisy, oznaczPrzeczytane, ustawKlucz, dodajNotatke, nastepnaLekcje } from './dane.js';
 
 // Ikonki folderów – można tu dopisywać kolejne.
-const IKONY = { chemia: '🧪', angielski: '📘', notatki: '📝', praca: '💼', biologia: '🧬', fizyka: '⚛️', historia: '📜', newsy: '📰', matematyka: '📐', trening: '🏋️', 'władza': '👑', odwaga: '🔥', imperium: '🇬🇧' };
+const IKONY = { chemia: '🧪', angielski: '📘', notatki: '📝', praca: '💼', biologia: '🧬', fizyka: '⚛️', historia: '📜', newsy: '📰', matematyka: '📐' };
 
 let wpisy = [];
 // ekran: 'lista' (folder === null oznacza "Najnowsze" ze wszystkich folderów) albo 'czytaj'
@@ -137,6 +137,7 @@ function rysuj() {
     const lista = stan.folder ? wpisy.filter(w => w.folder === stan.folder) : wpisy;
     if (!lista.length) {
       $('widok').innerHTML = '<p class="info">Na razie pusto.<br>Wpisy od automatów pojawią się tutaj.</p>';
+      wstawPrzyciskMat();
       return;
     }
     const kafelek = (w, zFolderem) => `
@@ -196,6 +197,7 @@ function rysuj() {
         rysuj();
       });
     }
+    wstawPrzyciskMat();
     document.querySelectorAll('.wpis').forEach(b => b.onclick = () => {
       // zapamiętaj, gdzie byłeś na liście, żeby po powrocie wrócić w to samo miejsce
       history.replaceState({ ...stan, scroll: window.scrollY }, '');
@@ -218,6 +220,29 @@ function rysuj() {
       await oznaczPrzeczytane(w.id, w.przeczytane);
       if (w.przeczytane) history.back(); else rysuj();
     };
+  }
+}
+
+// ---------- MATEMATYKA: PRZYCISK „NASTĘPNA LEKCJA” ----------
+// Pokazuje się tylko w folderze matematyka. Generuje kolejną lekcję, bez powtarzania poprzedniej.
+function wstawPrzyciskMat() {
+  if (stan.folder !== 'matematyka' || stan.ekran !== 'lista') return;
+  $('widok').insertAdjacentHTML('afterbegin', '<button class="akcja" id="nastepnaLekcja">➕ Następna lekcja</button>');
+  $('nastepnaLekcja').onclick = nastepnaLekcjaKlik;
+}
+
+async function nastepnaLekcjaKlik() {
+  const b = $('nastepnaLekcja');
+  b.disabled = true;
+  b.textContent = 'Piszę lekcję… to potrwa ok. 1–2 minuty';
+  try {
+    await nastepnaLekcje();
+    wpisy = await pobierzWpisy();
+    rysuj();
+  } catch (e) {
+    b.disabled = false;
+    b.textContent = '➕ Następna lekcja';
+    alert('Nie udało się przygotować lekcji: ' + e.message);
   }
 }
 
